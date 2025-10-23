@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورس Smarter With AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <script>
+        // Set theme on initial load to prevent FOUC (Flash of Unstyled Content)
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        } else {
+          document.documentElement.classList.remove('dark')
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-dark: #141c29;
+            --primary-dark: #1e2d44;
+            --accent-green: #92b43b;
+            --accent-navy: #1e2d44;
+            --text-light: #fbf9f4;
+            --text-dark: #1e2d44;
+            --bg-light: #fbf9f4;
+            --primary-light: #ffffff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--bg-light);
+        }
+        
+        .dark body {
+            background-color: var(--bg-dark);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .animate-fadeIn { animation: fadeIn 1s ease-in-out forwards; }
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-in-out forwards; }
+        
+        .tab-content-anim {
+             animation: fadeInUp 0.5s ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: scale(1.02);
+                box-shadow: 0 0 8px var(--accent-green), 0 0 12px var(--accent-navy);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 16px var(--accent-green), 0 0 24px var(--accent-navy);
+            }
+        }
+        .pulse-animate {
+            animation: pulse-glow 2.2s infinite ease-in-out;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret {
+          from, to { border-color: transparent }
+          50% { border-color: var(--accent-green); }
+        }
+        
+        .typewriter-anim {
+            overflow: hidden; white-space: nowrap; margin: 0 auto; letter-spacing: .05em;
+            animation: typing 2.5s steps(30, end), blink-caret .75s step-end infinite;
+        }
+        .typewriter-ltr { border-right: .15em solid var(--accent-green); }
+        .typewriter-rtl { border-left: .15em solid var(--accent-green); }
+
+        .video-container {
+            position: relative; width: 100%; padding-bottom: 56.25%; /* 16:9 */
+            height: 0; overflow: hidden; border-radius: 0.5rem;
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        .content-card {
+            background-color: var(--primary-light);
+            border-top: 4px solid var(--accent-navy);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .content-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(30, 45, 68, 0.1), 0 4px 6px -2px rgba(30, 45, 68, 0.05);
+        }
+        .dark .content-card {
+            background-color: var(--primary-light);
+            border-color: var(--accent-green);
+            color: var(--text-dark);
+        }
+        .dark .content-card:hover {
+             box-shadow: 0 10px 15px -3px rgba(146, 180, 59, 0.1), 0 4px 6px -2px rgba(146, 180, 59, 0.07);
+        }
+
+        .page-title {
+            color: var(--accent-navy);
+        }
+        .dark .page-title {
+            color: var(--accent-navy);
+        }
+
+        .section-header {
+             color: var(--accent-navy);
+        }
+        .dark .section-header {
+             color: var(--accent-green);
+        }
+        
+        .subsection-title {
+            background-color: var(--accent-green);
+            color: var(--text-light);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .dark .subsection-title {
+            background-color: var(--accent-green);
+            color: var(--accent-navy);
+            font-weight: 700;
+        }
+        .subsection-title i {
+            color: var(--text-light) !important;
+        }
+        .dark .subsection-title i {
+            color: var(--accent-navy) !important;
+        }
+        
+        .accordion-header[aria-expanded="true"] {
+            background-color: rgba(146, 180, 59, 0.05);
+        }
+        .dark .accordion-header[aria-expanded="true"] {
+             background-color: rgba(146, 180, 59, 0.1);
+        }
+        
+        .bottom-nav-active { 
+            color: #ffffff; 
+            transform: scale(1.1); 
+        }
+        .bottom-nav-active > span { font-weight: 700; }
+
+        input[type="checkbox"] {
+            accent-color: var(--accent-green);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-text-dark dark:text-text-light transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
